@@ -1,0 +1,15 @@
+### 고객 등록
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{
+  "name": "김다빈"
+}
+
+### 이름이 비어 있음
+POST http://localhost:8080/customers
+Content-Type: application/json
+
+{
+  "name": ""
+}
