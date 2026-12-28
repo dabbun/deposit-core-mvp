@@ -34,3 +34,12 @@ GET http://localhost:8080/accounts/110-000-000001
 
 ### 없는 계좌
 GET http://localhost:8080/accounts/110-999-999999
+
+### 고객의 계좌 목록 조회
+GET http://localhost:8080/customers/1/accounts
+
+### 없는 고객의 계좌 목록
+GET http://localhost:8080/customers/999999/accounts
+
+### 계좌가 없는 고객
+GET http://localhost:8080/customers/2/accounts
