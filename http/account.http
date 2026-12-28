@@ -1,0 +1,22 @@
+### 계좌 개설
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "customerId": 1
+}
+
+### 없는 고객
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "customerId": 5
+}
+
+### 고객번호 없음
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+}
