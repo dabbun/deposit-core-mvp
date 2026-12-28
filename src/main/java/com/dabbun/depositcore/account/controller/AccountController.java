@@ -20,4 +20,9 @@ public class AccountController {
     public AccountResponse open(@Valid @RequestBody AccountOpenRequest request){
         return AccountResponse.from(accountService.open(request.customerId()));
     }
+
+    @GetMapping("/{accountNo}")
+    public AccountResponse findByAccountNo(@PathVariable String accountNo){
+        return AccountResponse.from(accountService.findByAccountNo(accountNo));
+    }
 }

@@ -28,4 +28,10 @@ public class AccountService {
 
         return accountRepository.save(account);
     }
+
+    @Transactional(readOnly = true)
+    public Account findByAccountNo(String accountNo){
+        return accountRepository.findByAccountNo(accountNo)
+                .orElseThrow(() -> new BusinessException(ErrorCode.ACCOUNT_NOT_FOUND));
+    }
 }
