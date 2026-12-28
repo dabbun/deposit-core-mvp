@@ -25,8 +25,7 @@ public class Account {
     @Column(unique = true, updatable = false)
     private String accountNo;
 
-    @NotNull
-    private Long balance;
+    private long balance;
 
     @NotNull
     @Enumerated(value = EnumType.STRING)
