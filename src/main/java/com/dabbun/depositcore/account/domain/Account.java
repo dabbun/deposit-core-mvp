@@ -1,5 +1,7 @@
 package com.dabbun.depositcore.account.domain;
 
+import com.dabbun.depositcore.common.exception.BusinessException;
+import com.dabbun.depositcore.common.exception.ErrorCode;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.AccessLevel;
@@ -42,5 +44,17 @@ public class Account {
         this.balance = 0L;
         this.status = AccountStatus.ACTIVE;
         this.openedAt = LocalDateTime.now();
+    }
+
+    public void deposit(long amount){
+        if (this.status == AccountStatus.CLOSED){
+            throw new BusinessException(ErrorCode.ACCOUNT_CLOSED);
+        }
+
+        if (amount < 1) {
+            throw new BusinessException(ErrorCode.AMOUNT_INVALID);
+        }
+
+        this.balance = balance + amount;
     }
 }
