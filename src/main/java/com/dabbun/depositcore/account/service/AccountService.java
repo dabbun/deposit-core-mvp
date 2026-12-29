@@ -6,10 +6,14 @@ import com.dabbun.depositcore.account.repository.AccountRepository;
 import com.dabbun.depositcore.common.exception.BusinessException;
 import com.dabbun.depositcore.common.exception.ErrorCode;
 import com.dabbun.depositcore.customer.repository.CustomerRepository;
+import com.dabbun.depositcore.ledger.domain.Ledger;
+import com.dabbun.depositcore.ledger.domain.TxType;
+import com.dabbun.depositcore.ledger.service.LedgerService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -18,6 +22,7 @@ public class AccountService {
 
     private final AccountRepository accountRepository;
     private final CustomerRepository customerRepository;
+    private final LedgerService ledgerService;
 
     @Transactional
     public Account open(Long customerId){
@@ -40,6 +45,28 @@ public class AccountService {
         validateCustomerExists(customerId);
 
         return accountRepository.findAllByCustomerIdOrderByAccountNoAsc(customerId);
+    }
+
+    @Transactional
+    public Ledger deposit(String accountNo, long amount){
+        Account account = accountRepository.findWithLockByAccountNo(accountNo)
+                .orElseThrow(() -> new BusinessException(ErrorCode.ACCOUNT_NOT_FOUND));
+
+        account.deposit(amount);
+
+        LocalDateTime now = LocalDateTime.now();
+
+        String txNo = ledgerService.generateTxNo(now);
+
+        return ledgerService.record(
+                account.getAccountId(),
+                txNo,
+                TxType.DEPOSIT,
+                amount,
+                account.getBalance(),
+                null,
+                now
+        );
     }
 
     private void validateCustomerExists(Long customerId) {
